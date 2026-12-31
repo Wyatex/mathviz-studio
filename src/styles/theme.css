@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --bg-canvas: #0b0e14;
+    --bg-surface: #111622;
+    --bg-elevated: #171e2e;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --text-primary: #eef2f8;
+    --text-secondary: #9aa7bd;
+
+    /* 3Blue1Brown / Manim Signature Math Palette */
+    --manim-blue: #58c4dd;
+    --manim-blue-deep: #236b8e;
+    --manim-green: #83c167;
+    --manim-red: #fc6255;
+    --manim-yellow: #f7d060;
+    --manim-purple: #9a72ac;
+    --manim-teal: #5cd0b3;
+    --manim-orange: #ff862f;
+    --manim-pink: #f472b6;
+  }
+
+  html.light {
+    --bg-canvas: #f5f7fb;
+    --bg-surface: #ffffff;
+    --bg-elevated: #eef2f8;
+    --border-subtle: rgba(15, 23, 42, 0.1);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+  }
+
+  body {
+    font-family: "Inter", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(88, 196, 221, 0.5);
+}
+
+/* KaTeX dark/light fine-tuning */
+.katex {
+  font-size: 1.06em;
+}
+
+.katex-display {
+  margin: 0.65em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* Subtle cinema stage glow */
+.stage-glow {
+  box-shadow:
+    inset 0 0 80px rgba(88, 196, 221, 0.04),
+    0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Range slider styling */
+input[type="range"].math-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  outline: none;
+}
+
+input[type="range"].math-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: #58c4dd;
+  border: 2px solid #0b0e14;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(88, 196, 221, 0.65);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].math-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
